@@ -827,18 +827,6 @@ void JetTester::bookHistograms(DQMStore::IBooker& ibooker, edm::Run const& iRun,
 
   //------------------------------------------------------------------------
   if (isCaloJet) {
-    maxEInEmTowers = ibooker.book1D("maxEInEmTowers", "maxEInEmTowers", 50, 0, 500);
-    maxEInHadTowers = ibooker.book1D("maxEInHadTowers", "maxEInHadTowers", 50, 0, 500);
-    energyFractionHadronic = ibooker.book1D("energyFractionHadronic", "energyFractionHadronic", 50, 0, 1);
-    emEnergyFraction = ibooker.book1D("emEnergyFraction", "emEnergyFraction", 50, 0, 1);
-    hadEnergyInHB = ibooker.book1D("hadEnergyInHB", "hadEnergyInHB", 50, 0, 500);
-    hadEnergyInHO = ibooker.book1D("hadEnergyInHO", "hadEnergyInHO", 50, 0, 500);
-    hadEnergyInHE = ibooker.book1D("hadEnergyInHE", "hadEnergyInHE", 50, 0, 500);
-    hadEnergyInHF = ibooker.book1D("hadEnergyInHF", "hadEnergyInHF", 50, 0, 500);
-    emEnergyInEB = ibooker.book1D("emEnergyInEB", "emEnergyInEB", 50, 0, 500);
-    emEnergyInEE = ibooker.book1D("emEnergyInEE", "emEnergyInEE", 50, 0, 500);
-    emEnergyInHF = ibooker.book1D("emEnergyInHF", "emEnergyInHF", 50, 0, 500);
-    towersArea = ibooker.book1D("towersArea", "towersArea", 50, 0, 1);
     maxEInEmTowers = ibooker.book1D("maxEInEmTowers", "maxEInEmTowers",  n_PtBins, PtRange.data());
     maxEInHadTowers = ibooker.book1D("maxEInHadTowers", "maxEInHadTowers",  n_PtBins, PtRange.data());
     energyFractionHadronic = ibooker.book1D("energyFractionHadronic", "energyFractionHadronic", n_FracBins,FracRange.data());
@@ -851,8 +839,6 @@ void JetTester::bookHistograms(DQMStore::IBooker& ibooker, edm::Run const& iRun,
     emEnergyInEE = ibooker.book1D("emEnergyInEE", "emEnergyInEE",  n_PtBins, PtRange.data());
     emEnergyInHF = ibooker.book1D("emEnergyInHF", "emEnergyInHF",  n_PtBins, PtRange.data());
     towersArea = ibooker.book1D("towersArea", "towersArea", n_FracBins,FracRange.data());
-    // n90 = ibooker.book1D("n90", "n90", 30, 0, 30);
-    // n60 = ibooker.book1D("n60", "n60", 30, 0, 30);
   }
 
   if (isPFJet || isMiniAODJet) {
@@ -906,8 +892,6 @@ void JetTester::bookHistograms(DQMStore::IBooker& ibooker, edm::Run const& iRun,
     electronMultiplicity = ibooker.book1D("electronMultiplicity", "electronMultiplicity", n_EMultBins,EMultRange.data());
     HFHadronMultiplicity = ibooker.book1D("HFHadronMultiplicity", "HFHadronMultiplicity", n_MultBins,MultRange.data());
     HFEMMultiplicity = ibooker.book1D("HFEMMultiplicity", "HFEMMultiplicity", n_MultBins,MultRange.data());
-    // chargedMuEnergy = ibooker.book1D("chargedMuEnergy", "chargedMuEnergy",  n_PtBins, PtRange.data());
-    // chargedMuEnergyFraction = ibooker.book1D("chargedMuEnergyFraction", "chargedMuEnergyFraction", n_FracBins,FracRange.data());
     neutralMultiplicity = ibooker.book1D("neutralMultiplicity", "neutralMultiplicity", n_MultBins,MultRange.data());
     HOEnergy = ibooker.book1D("HOEnergy", "HOEnergy",  n_PtBins, PtRange.data());
     HOEnergyFraction = ibooker.book1D("HOEnergyFraction", "HOEnergyFraction", n_FracBins,FracRange.data());
