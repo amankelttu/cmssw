@@ -173,8 +173,6 @@ pfMetDQMAnalyzer = caloMetDQMAnalyzer.clone(
         ),
     fillMetHighLevel = False,
     fillCandidateMaps = True,
-    # if this flag is changed, the METTypeRECOUncleaned flag in dataCertificationJetMET_cfi.py
-    #has to be updated (by a string not pointing to an existing directory)
     onlyCleaned       = False,
     DCSFilter = cms.PSet(
         DetectorTypes = cms.untracked.string("ecal:hbhe:hf:pixel:sistrip:es:muon"),
@@ -211,7 +209,7 @@ pfMetPUPPIDQMAnalyzer = pfMetDQMAnalyzer.clone(
     METType = 'pf',
     METCollectionLabel     = "pfMetPuppi",
     JetCollectionLabel  = "ak4PFJetsPuppi",
-    JetCorrections = "dqmAk4PuppiL2L3ResidualCorrector",
+    JetCorrections = "dqmAk4PuppiL1FastL2L3ResidualCorrector",
 )
 pfMetDQMAnalyzerMiniAOD = pfMetDQMAnalyzer.clone(
     fillMetHighLevel = True,#fills only lumisec plots

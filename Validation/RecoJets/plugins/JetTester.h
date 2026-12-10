@@ -69,6 +69,7 @@ private:
   edm::EDGetTokenT<std::vector<reco::Vertex>> pvToken_;
   edm::EDGetTokenT<reco::CaloJetCollection> caloJetsToken_;
   edm::EDGetTokenT<reco::PFJetCollection> pfJetsToken_;
+  edm::EDGetTokenT<reco::JPTJetCollection> jptJetsToken_;
   edm::EDGetTokenT<reco::GenJetCollection> genJetsToken_;
   edm::EDGetTokenT<GenEventInfoProduct> evtToken_;
   edm::EDGetTokenT<pat::JetCollection> patJetsToken_;
@@ -86,7 +87,7 @@ private:
   static constexpr std::array<std::tuple<std::string_view, std::string_view, double, double>, 3> etaInfo = {{
       std::make_tuple("B", "0<|#eta|<1.5", 0.0, 1.5),     // barrel
       std::make_tuple("E", "1.5#leq|#eta|<3", 1.5, 3.0),  // endcap
-      std::make_tuple("F", "3#leq|#eta|<6", 3.0, 6.0),    // forward
+      std::make_tuple("F", "3#leq|#eta|<5", 3.0, 5.0),    // forward
   }};
   static constexpr size_t etaSize = etaInfo.size();
 
@@ -249,8 +250,6 @@ private:
   MonitorElement *emEnergyInEE;
   MonitorElement *emEnergyInHF;
   MonitorElement *towersArea;
-  MonitorElement *n90;
-  MonitorElement *n60;
 
   // ---- JPT or PF Jet specific information ----
   MonitorElement *muonMultiplicity;
@@ -281,8 +280,6 @@ private:
   MonitorElement *electronMultiplicity;
   MonitorElement *HFHadronMultiplicity;
   MonitorElement *HFEMMultiplicity;
-  MonitorElement *chargedMuEnergy;
-  MonitorElement *chargedMuEnergyFraction;
   MonitorElement *neutralMultiplicity;
   MonitorElement *HOEnergy;
   MonitorElement *HOEnergyFraction;
@@ -306,6 +303,7 @@ private:
   bool isCaloJet;
   bool isPFJet;
   bool isMiniAODJet;
+  bool isJPTJet;
   bool isHLT_;
 };
 
